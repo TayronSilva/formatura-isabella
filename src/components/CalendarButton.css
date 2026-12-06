@@ -1,0 +1,92 @@
+.calendar-button-section {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.calendar-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  padding: 18px 32px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  transition: var(--transition-smooth);
+  min-height: 56px;
+}
+
+.calendar-btn .btn-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.calendar-btn.btn-primary {
+  background: var(--red-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-red);
+}
+
+.calendar-btn.btn-primary:hover {
+  background: var(--red-wine);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(196, 30, 58, 0.3);
+}
+
+.calendar-btn.btn-secondary {
+  background: transparent;
+  color: var(--red-primary);
+  border: 2px solid var(--red-primary);
+}
+
+.calendar-btn.btn-secondary:hover {
+  background: var(--red-primary);
+  color: var(--white);
+}
+
+.calendar-note {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-style: italic;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .calendar-btn {
+    max-width: 280px;
+    padding: 16px 24px;
+    font-size: 0.95rem;
+  }
+
+  .calendar-btn .btn-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-btn {
+    max-width: 100%;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+  }
+
+  .calendar-note {
+    font-size: 0.8rem;
+  }
+}

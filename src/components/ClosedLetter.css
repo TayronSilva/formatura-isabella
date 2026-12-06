@@ -1,0 +1,483 @@
+.letter-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  z-index: 100;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(196, 30, 58, 0.08), transparent 32%),
+    #fbfaf8;
+}
+
+.letter-screen::before,
+.letter-screen::after {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 30, 58, 0.35), transparent);
+}
+
+.letter-screen::before { top: 16%; }
+.letter-screen::after { bottom: 16%; }
+
+.letter-container {
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-envelope {
+  position: relative;
+  width: min(82vw, 560px);
+  aspect-ratio: 1.52 / 1;
+  filter: drop-shadow(0 28px 35px rgba(55, 20, 25, 0.2));
+}
+
+.letter-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: #f8f2e9;
+  border: 1px solid rgba(114, 47, 55, 0.25);
+  border-radius: 3px;
+  box-shadow:
+    0 20px 60px rgba(55, 20, 25, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(114, 47, 55, 0.12);
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease-out;
+  transform-style: preserve-3d;
+}
+
+.letter-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 42px 40px 34px;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.letter-front::before,
+.letter-front::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.letter-front::before {
+  background: linear-gradient(33deg, transparent 49.7%, rgba(114, 47, 55, 0.16) 50%, transparent 50.35%);
+}
+
+.letter-front::after {
+  background: linear-gradient(-33deg, transparent 49.7%, rgba(114, 47, 55, 0.16) 50%, transparent 50.35%);
+}
+
+.address-area {
+  position: relative;
+  z-index: 2;
+  width: min(78%, 360px);
+  text-align: center;
+  margin-bottom: 0;
+  padding: 12px 20px 8px;
+  transform: translateY(12px);
+  background: rgba(255, 252, 247, 0.78);
+  border-top: 1px solid rgba(114, 47, 55, 0.18);
+  border-bottom: 1px solid rgba(114, 47, 55, 0.18);
+}
+
+.address-area::before {
+  content: 'CONVITE DE FORMATURA';
+  display: block;
+  position: relative;
+  top: 10px;
+  width: fit-content;
+  margin: 0 auto 8px;
+  padding: 3px 12px 4px;
+  color: var(--red-wine);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  border: 1px solid rgba(114, 47, 55, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 252, 247, 0.9);
+}
+
+.address-line {
+  display: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.address-name {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.address-detail {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--red-primary);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.envelope-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.corner-decoration {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--red-primary);
+  opacity: 0.2;
+}
+
+.corner-decoration::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--red-primary);
+  opacity: 0.4;
+}
+
+.top-left {
+  top: 30px;
+  left: 30px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 8px 0 0 0;
+}
+
+.top-left::before {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 4px 0 0 0;
+}
+
+.top-right {
+  top: 30px;
+  right: 30px;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 8px 0 0;
+}
+
+.top-right::before {
+  top: 10px;
+  right: 10px;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 4px 0 0;
+}
+
+.bottom-left {
+  bottom: 30px;
+  left: 30px;
+  border-right: none;
+  border-top: none;
+  border-radius: 0 0 0 8px;
+}
+
+.bottom-left::before {
+  bottom: 10px;
+  left: 10px;
+  border-right: none;
+  border-top: none;
+  border-radius: 0 0 0 4px;
+}
+
+.bottom-right {
+  bottom: 30px;
+  right: 30px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 8px 0;
+}
+
+.bottom-right::before {
+  bottom: 10px;
+  right: 10px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 4px 0;
+}
+
+/* ABA DA CARTA */
+.letter-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 3px rgba(55, 20, 25, 0.08));
+}
+
+.flap-inner {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #fffdf9 0%, #f0e5d8 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -10px 20px rgba(114, 47, 55, 0.08);
+}
+
+.flap-gradient {
+  display: none;
+}
+
+/* SELO EM FORMA DE CHAPÉU DE FORMATURA */
+.flap-decoration {
+  position: absolute;
+  bottom: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.seal-button {
+  position: relative;
+  width: 118px;
+  height: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  z-index: 40;
+}
+
+.seal-button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.seal-svg {
+  width: 124px;
+  height: 124px;
+  filter: drop-shadow(0 7px 12px rgba(91, 53, 16, 0.28));
+  transition: transform 0.3s ease;
+}
+
+.seal-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.letter-shadow {
+  position: absolute;
+  bottom: -30px;
+  left: 10%;
+  right: 10%;
+  height: 40px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.instruction-hint {
+  position: absolute;
+  bottom: -78px;
+  left: 35%;
+  transform: translateX(-35%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--red-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  z-index: 50;
+  text-align: center;
+}
+
+.instruction-hint span {
+  display: block;
+  text-align: center;
+  width: 100%;
+}
+
+.instruction-hint svg {
+  width: 24px;
+  height: 24px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+  60% { transform: translateY(-4px); }
+}
+
+@media (max-width: 768px) {
+  .letter-screen {
+    padding: 20px 16px;
+  }
+
+  .letter-envelope {
+    max-width: 360px;
+  }
+
+  .letter-front {
+    padding: 30px 24px;
+  }
+
+  .address-name {
+    font-size: 2.2rem;
+  }
+
+  .seal-button {
+    width: 74px;
+    height: 82px;
+  }
+
+  .seal-svg {
+    width: 72px;
+    height: 72px;
+  }
+
+  .seal-label {
+    font-size: 0.6rem;
+  }
+
+  .flap-decoration {
+    bottom: -18px;
+  }
+
+  .instruction-hint {
+    bottom: -90px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .letter-envelope {
+    max-width: 300px;
+  }
+
+  .letter-front {
+    padding: 24px 20px;
+  }
+
+  .address-name {
+    font-size: 1.8rem;
+  }
+
+  .address-area {
+    width: 94%;
+    padding: 12px 8px 8px;
+    transform: translateY(18px);
+  }
+
+  .address-area::before {
+    top: 14px;
+    margin-bottom: 16px;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.56rem;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+  }
+
+  .seal-button {
+    width: 60px;
+    height: 68px;
+  }
+
+  .seal-svg {
+    width: 58px;
+    height: 58px;
+  }
+
+  .seal-label {
+    font-size: 0.55rem;
+  }
+
+  .flap-decoration {
+    bottom: -8px;
+  }
+
+  .instruction-hint {
+    bottom: -70px;
+    font-size: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-body,
+  .letter-flap,
+  .seal-svg,
+  .tassel-string {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .instruction-hint svg {
+    animation: none;
+  }
+}
+
+.tassel-string {
+  animation: tasselSwing 2s ease-in-out infinite;
+  transform-origin: 50px 18px;
+}
+
+@keyframes tasselSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(8deg); }
+  75% { transform: rotate(-8deg); }
+}

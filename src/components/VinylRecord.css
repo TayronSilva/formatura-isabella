@@ -1,0 +1,92 @@
+.vinyl-record-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 270px;
+  aspect-ratio: 1;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vinyl-record-wrapper:focus-visible {
+  outline: 3px solid var(--red-primary);
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.vinyl-record {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  background: radial-gradient(circle, #29272b 0 43%, #111013 44% 78%, #262428 79% 100%);
+  transform-style: preserve-3d;
+}
+
+.vinyl-record.is-playing {
+  animation: spin 12s linear infinite;
+}
+
+.vinyl-surface,
+.vinyl-grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.vinyl-surface {
+  display: grid;
+  place-items: center;
+}
+
+.vinyl-grooves {
+  background: repeating-radial-gradient(circle at center, #171619 0 3px, #343236 3.5px 4.5px, #171619 5px 8px);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.vinyl-label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 42%;
+  aspect-ratio: 1;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.94);
+  border-radius: 50%;
+  color: var(--white);
+  background: #963b55;
+  box-shadow: 0 0 0 4px rgba(172, 84, 104, 0.62), inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.label-note {
+  width: 14px;
+  height: 14px;
+}
+
+.label-title {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(0.58rem, 1.1vw, 0.72rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-record-wrapper,
+  .vinyl-record {
+    transition: none !important;
+    animation: none !important;
+  }
+}
