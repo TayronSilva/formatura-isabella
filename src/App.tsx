@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import './App.css';
+import GiftIdeasSection from './components/GiftIdeasSection';
 
 const RSVP_URL = 'https://festalab.com.br/baile-dos-formandos-automacao-industrial-2026';
 const MAPS_URL = 'https://maps.google.com/?q=Majestic+Casa+de+Festas,+R.+G%C3%ADlson,+210,+Nova+Igua%C3%A7u,+RJ';
@@ -240,6 +241,8 @@ function HomePage() {
               </div>
               <Wave fill="var(--rosewash)" />
             </section>
+
+            <GiftIdeasSection />
 
             <section className="rsvp-section" id="presenca">
               <div className="rsvp-seal" aria-hidden="true"><Check size={22} /></div>
