@@ -236,7 +236,7 @@ function HomePage() {
                 <h2>Memórias de<br /><em>uma conquista.</em></h2>
               </div>
               <div className="photo-gallery">
-                {PHOTOS.map((photo, index) => <figure className={`gallery-photo gallery-photo-${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>Isabella Pires · Automação Industrial</figcaption></figure>)}
+                {PHOTOS.map((photo, index) => <figure className={`gallery-photo gallery-photo-${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /></figure>)}
               </div>
               <Wave fill="var(--rosewash)" />
             </section>
