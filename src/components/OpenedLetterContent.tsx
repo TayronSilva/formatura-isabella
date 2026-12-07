@@ -16,7 +16,7 @@ export default function OpenedLetterContent() {
         <div className="invitation-card">
           <p className="invitation-label">CONVITE</p>
           <p className="invitation-text">Você está convidado para celebrar</p>
-          <p className="invitation-highlight">a formatura de Isabella</p>
+          <p className="invitation-highlight">a formatura de Isabella Pires</p>
           <p className="invitation-detail">Curso de Automação • Turma 2026</p>
         </div>
 

@@ -13,7 +13,7 @@ export function generateICSFile(config: EventConfig): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Graduation Invitation//Isabella//PT',
+    'PRODID:-//Graduation Invitation//Isabella Pires//PT',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -21,8 +21,8 @@ export function generateICSFile(config: EventConfig): string {
     `DTSTAMP:${formatDate(new Date())}`,
     `DTSTART:${formatDate(startDate)}`,
     `DTEND:${formatDate(endDate)}`,
-    'SUMMARY:Formatura da Isabella - Automação',
-    `DESCRIPTION:Celebração da formatura da Isabella, curso de Automação, Turma de 2026.\\nLocal: ${config.venueName}\\nEndereço: ${config.venueAddress}`,
+    'SUMMARY:Formatura de Isabella Pires - Automação',
+    `DESCRIPTION:Celebração da formatura de Isabella Pires, curso de Automação, Turma de 2026.\\nLocal: ${config.venueName}\\nEndereço: ${config.venueAddress}`,
     `LOCATION:${config.venueName}, ${config.venueAddress}`,
     'STATUS:CONFIRMED',
     'SEQUENCE:0',
@@ -57,9 +57,9 @@ export function generateGoogleCalendarUrl(config: EventConfig): string {
 
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: 'Formatura da Isabella - Automação',
+    text: 'Formatura de Isabella Pires - Automação',
     dates: `${formatDate(startDate)}/${formatDate(endDate)}`,
-    details: `Celebração da formatura da Isabella, curso de Automação, Turma de 2026.\nLocal: ${config.venueName}\nEndereço: ${config.venueAddress}`,
+    details: `Celebração da formatura de Isabella Pires, curso de Automação, Turma de 2026.\nLocal: ${config.venueName}\nEndereço: ${config.venueAddress}`,
     location: `${config.venueName}, ${config.venueAddress}`,
     trp: 'true',
   });

@@ -27,7 +27,7 @@ export default function InvitationCard() {
             Você está convidado para celebrar
           </p>
           <p className="invitation-highlight text-gradient-red">
-            a formatura de Isabella
+            a formatura de Isabella Pires
           </p>
           <p className="invitation-detail">
             Curso de Automação • Turma 2026

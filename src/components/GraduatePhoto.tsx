@@ -13,14 +13,14 @@ export default function GraduatePhoto() {
       transition={{ type: 'spring', damping: 15, stiffness: 100 }}
       style={{ transformOrigin: 'center bottom' }}
       role="img"
-      aria-label={`Fotografia da formanda ${eventConfig.graduateName || 'Isabella'}`}
+      aria-label={`Fotografia da formanda ${eventConfig.graduateName || 'Isabella Pires'}`}
     >
       <div className="polaroid-inner">
         <div className="photo-area">
           {photo?.src ? (
             <img
               src={photo.src}
-              alt={photo.alt || `Foto de ${eventConfig.graduateName || 'Isabella'}`}
+              alt={photo.alt || `Foto de ${eventConfig.graduateName || 'Isabella Pires'}`}
               className="photo-image"
               loading="lazy"
             />
