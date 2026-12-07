@@ -7,6 +7,7 @@ import {
   Check,
   Clock3,
   ExternalLink,
+  Heart,
   MapPin,
   Pause,
   Play,
@@ -18,10 +19,10 @@ import GiftIdeasSection from './components/GiftIdeasSection';
 const RSVP_URL = 'https://festalab.com.br/baile-dos-formandos-automacao-industrial-2026';
 const MAPS_URL = 'https://maps.google.com/?q=Majestic+Casa+de+Festas,+R.+G%C3%ADlson,+210,+Nova+Igua%C3%A7u,+RJ';
 const PHOTOS = [
-  { src: '/images/isabella-nova-1.png', alt: 'Isabella Pires sorrindo sentada em uma cadeira de formatura' },
+  { src: '/images/isabella-galeria-primeira.png', alt: 'Isabella Pires sentada em uma cadeira verde, erguendo o diploma' },
   { src: '/images/isabella-nova-2.png', alt: 'Isabella Pires segurando o diploma sentada em sua beca' },
   { src: '/images/isabella-nova-3.png', alt: 'Isabella Pires em pé erguendo o diploma de formatura' },
-  { src: '/images/isabella-nova-4.png', alt: 'Isabella Pires sentada em uma cadeira durante o retrato de formatura' },
+  { src: '/images/familia-abertura.png', alt: 'Isabella Pires com os pais e o irmão, comemorando a formatura' },
 ];
 
 function useEventCountdown() {
@@ -157,11 +158,11 @@ function HomePage() {
                 <p>Durante muito tempo, imaginei como seria chegar até aqui. Agora que esse momento se aproxima, percebo que a felicidade de realizar um sonho está também em poder compartilhá-lo com as pessoas que amo. É com o coração cheio de gratidão que convido você a celebrar comigo um dos dias mais especiais da minha vida.</p>
                 <a className="text-link" href="#contagem">Conheça os detalhes <ArrowDown size={16} /></a>
               </div>
-              <div className="portrait-stage family-portrait-stage">
+              <div className="portrait-stage">
                 <span className="portrait-monogram" aria-hidden="true">IP</span>
                 <span className="orbit orbit-one" aria-hidden="true" />
-                <img src="/images/familia-abertura.png" alt="Isabella Pires com os pais e o irmão, comemorando a formatura" />
-                <div className="portrait-caption"><span>Minha família, minha base</span><small>Com amor, Isabella Pires</small></div>
+                <img src="/images/isabella-nova-1.png" alt="Isabella Pires sorrindo sentada em uma cadeira de formatura" />
+                <div className="portrait-caption"><span>Isabella Pires</span><small>Formanda em Automação Industrial</small></div>
               </div>
               <Wave fill="var(--paper)" />
             </section>
@@ -187,6 +188,7 @@ function HomePage() {
             </section>
 
             <section className="event-section" id="detalhes">
+              <p className="family-invite">Quando imagino esse dia, penso nos abraços, nas risadas, nas fotografias e em todas as pequenas coisas que farão dele uma lembrança especial. Mais do que celebrar uma conquista, quero celebrar a felicidade de estar cercada por pessoas que fazem parte da minha vida. Espero, de coração, que você possa estar comigo.</p>
               <div className="section-heading">
                 <span className="section-kicker">Nos encontramos lá</span>
                 <h2>Uma noite para<br /><em>guardar na memória.</em></h2>
@@ -218,7 +220,6 @@ function HomePage() {
                 </div>
               </div>
               <div className="second-portrait"><img src="/images/isabella-trabalho-atualizada.png?v=2" alt="Selfie descontraída de Isabella Pires" /><span>Acabou o patrocínio… agora vou ter que trabalhar!</span></div>
-              <p className="family-invite">Quando imagino esse dia, penso nos abraços, nas risadas, nas fotografias e em todas as pequenas coisas que farão dele uma lembrança especial. Mais do que celebrar uma conquista, quero celebrar a felicidade de estar cercada por pessoas que fazem parte da minha vida. Espero, de coração, que você possa estar comigo.</p>
               <Wave fill="var(--wine)" />
             </section>
 
@@ -227,7 +228,7 @@ function HomePage() {
                 <span className="section-kicker">Mas, antes disso…</span>
                 <h2>Vamos<br /><em>comemorar!</em></h2>
               </div>
-              <div className="celebration-photo"><img src="/images/isabella-celebracao.png" alt="Isabella Pires com beca e capelo, pronta para comemorar" /><span>Mas, antes disso… vamos comemorar!</span></div>
+              <div className="celebration-photo"><img src="/images/isabella-celebracao.png" alt="Isabella Pires com beca e capelo, pronta para comemorar" /><Heart className="celebration-heart" size={25} fill="currentColor" aria-hidden="true" /></div>
               <Wave fill="var(--paper)" />
             </section>
 
