@@ -20,9 +20,9 @@ const RSVP_URL = 'https://festalab.com.br/baile-dos-formandos-automacao-industri
 const MAPS_URL = 'https://maps.google.com/?q=Majestic+Casa+de+Festas,+R.+G%C3%ADlson,+210,+Nova+Igua%C3%A7u,+RJ';
 const PHOTOS = [
   { src: '/images/isabella-galeria-primeira.png', alt: 'Isabella Pires sentada em uma cadeira verde, erguendo o diploma' },
-  { src: '/images/isabella-nova-2.png', alt: 'Isabella Pires segurando o diploma sentada em sua beca' },
   { src: '/images/isabella-nova-3.png', alt: 'Isabella Pires em pé erguendo o diploma de formatura' },
-  { src: '/images/familia-abertura.png', alt: 'Isabella Pires com os pais e o irmão, comemorando a formatura' },
+  { src: '/images/isabella-galeria-terceira.png', alt: 'Isabella Pires com beca e faixa vermelha, em retrato com fundo escuro' },
+  { src: '/images/isabella-galeria-familia.png', alt: 'Isabella Pires com os pais em uma foto de família' },
 ];
 
 function useEventCountdown() {
